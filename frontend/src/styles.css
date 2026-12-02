@@ -165,8 +165,8 @@ h3 {
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
-  object-position: 28% center;
+  object-fit: contain;
+  object-position: center;
   pointer-events: none;
   -webkit-user-select: none;
   user-select: none;
@@ -210,18 +210,8 @@ h3 {
 }
 
 @media (min-width: 640px) {
-  .landing-page__bg {
-    object-position: 36% center;
-  }
-
   .landing-page__cta-inner {
     flex-direction: row;
-  }
-}
-
-@media (min-width: 1024px) {
-  .landing-page__bg {
-    object-position: center center;
   }
 }
 
