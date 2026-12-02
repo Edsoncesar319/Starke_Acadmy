@@ -16,8 +16,8 @@ import { AuthService } from '../services/auth.service';
           aria-hidden="true"
           decoding="async"
           fetchpriority="high"
-          width="1024"
-          height="682"
+          width="2048"
+          height="1364"
         />
         <div class="landing-page__overlay" aria-hidden="true"></div>
 
