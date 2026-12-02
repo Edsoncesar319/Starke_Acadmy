@@ -167,9 +167,28 @@ h3 {
   max-width: none;
   object-fit: contain;
   object-position: center;
+  animation: landing-hero-entrance 900ms ease-out both;
   pointer-events: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+@keyframes landing-hero-entrance {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page__bg {
+    animation: none;
+  }
 }
 
 .landing-page__overlay {
