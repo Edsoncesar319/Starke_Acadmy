@@ -672,6 +672,15 @@ def admin_list_pending_purchases(
     return [_purchase_to_admin_out(db, row) for row in rows]
 
 
+@app.get("/admin/purchases", response_model=list[AdminPurchaseOut])
+def admin_list_purchases(
+    _: User = Depends(get_current_admin),
+    db: Session = Depends(get_db),
+):
+    rows = db.query(Purchase).order_by(Purchase.created_at.desc()).all()
+    return [_purchase_to_admin_out(db, row) for row in rows]
+
+
 @app.post("/admin/purchases/{purchase_id}/mark-paid", response_model=PurchaseOut)
 def admin_mark_purchase_paid(
     purchase_id: int,

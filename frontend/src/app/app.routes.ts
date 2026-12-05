@@ -13,6 +13,7 @@ import { PixPaymentComponent } from './pages/pix-payment.component';
 import { SuperAdminDashboardComponent } from './pages/super-admin-dashboard.component';
 import { ProfileComponent } from './pages/profile.component';
 import { SupportCenterComponent } from './pages/support-center.component';
+import { FinanceComponent } from './pages/finance.component';
 import { AuthService } from './services/auth.service';
 
 const authGuard: CanActivateFn = () => {
@@ -44,6 +45,7 @@ export const routes: Routes = [
   { path: 'matricula', component: MatriculaComponent },
   { path: 'admin/login', redirectTo: 'login', pathMatch: 'full' },
   { path: 'admin/dashboard', component: SuperAdminDashboardComponent, canActivate: [adminGuard] },
+  { path: 'admin/finance', component: FinanceComponent, canActivate: [adminGuard] },
   { path: 'dashboard', component: DashboardComponent, canActivate: [studentGuard] },
   { path: 'catalog', component: CourseCatalogComponent, canActivate: [studentGuard] },
   { path: 'pagamentos', component: MyPaymentsComponent, canActivate: [studentGuard] },

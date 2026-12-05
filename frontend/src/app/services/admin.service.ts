@@ -135,6 +135,10 @@ export class AdminService {
     this.courses.set(courses);
   }
 
+  async loadFinancePurchases(): Promise<AdminPurchase[]> {
+    return firstValueFrom(this.http.get<AdminPurchase[]>(`${this.apiUrl}/admin/purchases`));
+  }
+
   async refreshDashboard(silent = true): Promise<number> {
     try {
       const [courses, students, instructors, messages, pendingPurchases] = await Promise.all([

@@ -1,6 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component, OnDestroy, OnInit, QueryList, ViewChildren, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { AdminCourse, AdminLesson, AdminService } from '../services/admin.service';
 import { AdaptiveCourseImageComponent } from '../shared/adaptive-course-image.component';
@@ -11,7 +12,7 @@ import { LessonQuizDraftService } from '../services/lesson-quiz-draft.service';
 @Component({
   selector: 'app-super-admin-dashboard',
   standalone: true,
-  imports: [NgClass, FormsModule, StarkeLogoComponent, LessonQuizEditorComponent, AdaptiveCourseImageComponent],
+  imports: [NgClass, FormsModule, RouterLink, StarkeLogoComponent, LessonQuizEditorComponent, AdaptiveCourseImageComponent],
   template: `
     <section class="page-section">
       <header class="panel-header">
@@ -23,9 +24,10 @@ import { LessonQuizDraftService } from '../services/lesson-quiz-draft.service';
         <p class="mt-2 text-xs text-slate-500">
           {{ admin.students().length }} aluno(s) · {{ admin.instructors().length }} instrutor(es) · atualização a cada 8s
         </p>
-        <button (click)="logout()" class="btn-outline mt-4">
-          Sair
-        </button>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a routerLink="/admin/finance" class="btn-outline">Área financeira</a>
+          <button (click)="logout()" class="btn-outline">Sair</button>
+        </div>
           </div>
         </div>
       </header>
