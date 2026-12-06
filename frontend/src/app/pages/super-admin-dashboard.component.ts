@@ -25,12 +25,22 @@ import { LessonQuizDraftService } from '../services/lesson-quiz-draft.service';
           {{ admin.students().length }} aluno(s) · {{ admin.instructors().length }} instrutor(es) · atualização a cada 8s
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
-          <a routerLink="/admin/finance" class="btn-primary">Acessar financeiro</a>
           <button (click)="logout()" class="btn-outline">Sair</button>
         </div>
           </div>
         </div>
       </header>
+
+      <a
+        routerLink="/admin/finance"
+        class="panel flex flex-col gap-3 border-gold-500/30 transition hover:border-gold-400/60 hover:bg-gold-500/5 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <p class="font-semibold text-gold-300">Área financeira</p>
+          <p class="mt-1 text-sm text-slate-400">Acompanhe pagamentos, recebimentos e pendências.</p>
+        </div>
+        <span class="btn-primary text-center">Acessar financeiro</span>
+      </a>
 
       @if (admin.status()) {
         <p class="rounded-lg border border-gold-500/20 bg-obsidian-700/60 px-4 py-2 text-sm text-gold-300">{{ admin.status() }}</p>
