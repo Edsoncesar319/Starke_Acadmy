@@ -25,7 +25,7 @@ import { LessonQuizDraftService } from '../services/lesson-quiz-draft.service';
           {{ admin.students().length }} aluno(s) · {{ admin.instructors().length }} instrutor(es) · atualização a cada 8s
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
-          <a routerLink="/admin/finance" class="btn-outline">Área financeira</a>
+          <a routerLink="/admin/finance" class="btn-primary">Acessar financeiro</a>
           <button (click)="logout()" class="btn-outline">Sair</button>
         </div>
           </div>
