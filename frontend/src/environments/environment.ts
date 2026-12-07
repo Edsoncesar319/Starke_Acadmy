@@ -5,5 +5,5 @@ export const environment = {
   useBlobClientUpload: false,
   blobPutUrl: '/api/vercel-blob-put',
   blobClientUploadUrl: '/api/vercel-blob-upload',
-  blobVideoAccess: 'private' as const,
+  blobVideoAccess: 'private' as 'private' | 'public',
 };
