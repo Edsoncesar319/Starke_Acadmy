@@ -61,13 +61,13 @@ import { PortalDataService } from '../services/portal-data.service';
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div class="rounded-xl border border-gold-500/20 bg-obsidian-700/60 p-5">
-            <h2 class="text-sm font-medium text-gold-300">Cartaz para pagamento via PIX</h2>
-            <p class="mt-1 text-xs text-slate-400">Escaneie o QR Code para pagar.</p>
+            <h2 class="text-sm font-medium text-gold-300">QR Code da chave</h2>
+            <p class="mt-1 text-xs text-slate-400">Escaneie para pagar direto na chave cadastrada.</p>
             <div class="mt-3 flex justify-center">
               <img
-                src="/assets/cartaz-pix-premium-starke-academy.png"
-                alt="Cartaz PIX Premium da Starke Academy com QR Code para pagamento"
-                class="h-auto w-full max-w-xs rounded-lg"
+                src="/assets/pix-qrcode-starke-academy.png"
+                alt="QR Code PIX da Starke Academy"
+                class="h-48 w-48 max-w-full rounded bg-white p-2 sm:h-56 sm:w-56"
               />
             </div>
           </div>
