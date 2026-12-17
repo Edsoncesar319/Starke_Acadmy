@@ -694,7 +694,7 @@ def admin_mark_purchase_paid(
     if purchase.status == "paid":
         return purchase
 
-    if purchase.status not in {"pending", "approved", "in_process"}:
+    if purchase.status not in {"pending", "approved", "in_process", "in_mediation"}:
         raise HTTPException(status_code=400, detail="Esta compra não pode ser confirmada.")
 
     finalize_purchase_as_paid(db, purchase)

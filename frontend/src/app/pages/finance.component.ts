@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AdminPurchase, AdminService } from '../services/admin.service';
@@ -153,8 +153,10 @@ const RECEIVABLE_STATUSES = new Set(['pending', 'approved', 'in_process', 'in_me
     </section>
   `,
 })
-export class FinanceComponent implements OnInit {
+export class FinanceComponent implements OnInit, OnDestroy {
   private readonly admin = inject(AdminService);
+  private refreshTimer?: ReturnType<typeof setInterval>;
+  private static readonly REFRESH_MS = 8000;
   readonly purchases = signal<AdminPurchase[]>([]);
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
@@ -225,6 +227,15 @@ export class FinanceComponent implements OnInit {
 
   ngOnInit(): void {
     void this.loadPurchases();
+    this.refreshTimer = setInterval(() => {
+      void this.loadPurchases();
+    }, FinanceComponent.REFRESH_MS);
+  }
+
+  ngOnDestroy(): void {
+    if (this.refreshTimer) {
+      clearInterval(this.refreshTimer);
+    }
   }
 
   async loadPurchases(): Promise<void> {
